@@ -111,7 +111,7 @@ if(stage){
 }
 
 /* ─────────── 6-step qualifying form ─────────── */
-var TOTAL=6,cur=1,data={};
+var TOTAL=7,cur=1,data={};
 var bar=document.getElementById('tfBar'),count=document.getElementById('tfCount');
 function prog(){
   if(bar)bar.style.width=(cur/TOTAL*100)+'%';
@@ -138,6 +138,7 @@ function next(){
     var v=inp.value.trim();
     if(!v){err('Please fill this in to continue.');return;}
     if(inp.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){err('That email doesn\'t look right.');return;}
+    if(inp.name==='age'){var a=parseInt(v,10);if(isNaN(a)||a<10||a>80){err('Please enter your age in years.');return;}v=String(a);}
     data[inp.name]=v;
   }
   err('');
@@ -233,9 +234,24 @@ function bpcMetaCustom(name,params){
       a.addEventListener('click',function(){bpcTrack('booking_click',{placement:'link'});});
     });
   });
-  var _goTo=window.goTo;
+  var started=false;
+  function markStart(){
+    if(started)return;started=true;
+    bpcTrack('form_start',{step:1});
+    bpcMeta('InitiateCheckout',{content_name:'8D Assessment form'});
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var f=document.getElementById('qualify');
+    if(!f)return;
+    ['input','change','click'].forEach(function(ev){
+      f.addEventListener(ev,function(e){
+        if(e.target.closest('.tf-step,.tf-opt,input,select,textarea'))markStart();
+      },{passive:true});
+    });
+  });
   window.addEventListener('bpc:step',function(e){
     var n=e.detail;
-    if(!seen['s'+n]){seen['s'+n]=1;bpcTrack(n===1?'form_start':'form_step',{step:n});if(n===1)bpcMeta('InitiateCheckout',{content_name:'8D Assessment form'});}
+    if(n>1)markStart();
+    if(!seen['s'+n]){seen['s'+n]=1;if(n>1)bpcTrack('form_step',{step:n});}
   });
 })();

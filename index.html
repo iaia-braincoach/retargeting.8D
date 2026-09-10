@@ -208,7 +208,7 @@
     </div>
     <div class="tf-wrap">
       <div class="tf-bar"><i id="tfBar"></i></div>
-      <div class="tf-count" id="tfCount">1 / 6</div>
+      <div class="tf-count" id="tfCount">1 / 7</div>
 
       <div class="tf-step is-active" data-step="1">
         <div class="tf-q">What's your name?</div>
@@ -275,6 +275,13 @@
       </div>
 
       <div class="tf-step" data-step="5">
+        <div class="tf-q">How old are you?</div>
+        <input class="tf-in" type="number" name="age" placeholder="e.g. 19" min="10" max="80" inputmode="numeric">
+        <p class="tf-err"></p>
+        <div class="tf-nav"><button class="btn btn-accent" type="button" data-tf-next>Continue <span class="arrow">&rarr;</span></button><button class="tf-back" type="button" data-tf-back>&larr; Back</button></div>
+      </div>
+
+      <div class="tf-step" data-step="6">
         <div class="tf-q">What's your biggest mental challenge in competition right now?</div>
         <div class="tf-opts">
           <button class="tf-opt" type="button" data-key="challenge" data-val="Negative self-talk / inner critic"><span class="key">A</span>Negative self-talk / inner critic</button>
@@ -288,7 +295,7 @@
         <div class="tf-nav"><button class="tf-back" type="button" data-tf-back>&larr; Back</button></div>
       </div>
 
-      <div class="tf-step" data-step="6">
+      <div class="tf-step" data-step="7">
         <div class="tf-q">How long has this been holding you back?</div>
         <div class="tf-opts">
           <button class="tf-opt" type="button" data-key="duration" data-val="A few months"><span class="key">A</span>A few months</button>
