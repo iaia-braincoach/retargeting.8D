@@ -174,7 +174,7 @@ async function submit(){
   }catch(e){}
   try{if(typeof gtag==='function')gtag('event','booking_redirect',{source:BPC_SOURCE});}catch(e){}
   try{if(typeof fbq==='function')fbq('track','Schedule',{source:BPC_SOURCE});}catch(e){}
-  window.location.href='https://cal.com/iaiacolella-braincoach/discovery?name='+encodeURIComponent(data.name||'')+'&email='+encodeURIComponent(data.email||'')+'&utm_source='+encodeURIComponent(BPC_SOURCE);
+  window.location.href='https://apply.brainperformancecoaching.com/booking?utm_source='+encodeURIComponent(BPC_SOURCE);
 }
 
 document.querySelectorAll('[data-tf-next]').forEach(function(b){b.addEventListener('click',next);});
@@ -199,7 +199,7 @@ prog();
   wrap.innerHTML='<div class="tf-done">'
     +'<h3>'+(name?'Welcome back, '+name+'.':'Welcome back.')+'</h3>'
     +'<p>You have already sent your details. Book your call — you will get the 8D Assessment right after.</p>'
-    +'<a class="btn btn-accent btn-lg" href="https://cal.com/iaiacolella-braincoach/discovery">Book your call <span class="arrow">&rarr;</span></a>'
+    +'<a class="btn btn-accent btn-lg" href="https://apply.brainperformancecoaching.com/booking">Book your call <span class="arrow">&rarr;</span></a>'
     +'<br><button class="tf-reset" type="button">Start over with different details</button></div>';
   wrap.querySelector('.tf-reset').addEventListener('click',function(){
     try{localStorage.removeItem('bpc_completed');localStorage.removeItem('bpc_name');}catch(e){}
@@ -230,7 +230,7 @@ function bpcMetaCustom(name,params){
         if(es[0].isIntersecting){bpcTrack('form_seen');bpcMetaCustom('FormSeen');o.disconnect();}
       },{threshold:.4}).observe(q);
     }
-    document.querySelectorAll('a[href*="cal.com"]').forEach(function(a){
+    document.querySelectorAll('a[href*="apply.brainperformancecoaching.com/booking"]').forEach(function(a){
       a.addEventListener('click',function(){bpcTrack('booking_click',{placement:'link'});});
     });
   });
